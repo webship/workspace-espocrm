@@ -1,0 +1,119 @@
+{
+  "name": "@webship.co/workspace-espocrm",
+  "version": "1.0.0",
+  "description": "EspoCRM for Webship Workspace: the builder (`cmd-espocrm-project.sh`, a site of the open-source CRM on the Workspace's php stack, from EspoCRM's release archive at the release it pins, installed with EspoCRM's own installer), its tool (`cmd-tools-espocrm-cli.sh`), the default teams, roles, users and sample cases, the cases of an EspoCRM site as work items of the Workspace's trackers through EspoCRM's REST API, and its AI agents, skills, commands and prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-espocrm.git"
+  },
+  "workspacePlugin": {
+    "name": "espocrm",
+    "label": "EspoCRM",
+    "summary": "A builder for EspoCRM sites (CRM) on the php stack; the cases of an EspoCRM site as work items, through its REST API",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "typeActions": {
+      "espocrm": [
+        "sites",
+        "code"
+      ]
+    },
+    "settingsFile": "plugin.espocrm.settings.yml",
+    "settingsTemplate": "config/plugin.espocrm.settings.yml",
+    "labels": "config/settings.labels.yml",
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-espocrm-project.sh",
+        "commands/cmd-tools-espocrm-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-espocrm.sh"
+      ],
+      "args": [
+        "scripts/args/arg-espocrm.sh",
+        "scripts/args/arg-espocrm-cli.sh"
+      ],
+      "machine": [
+        "scripts/espocrm-site.php",
+        "scripts/espocrm-install.php",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/espocrm-site-builder.md",
+        "ai/agents/espocrm-tester.md",
+        "ai/agents/espocrm-case-worker.md"
+      ],
+      "skills": [
+        "ai/skills/espocrm-scenarios"
+      ],
+      "commands": [
+        "ai/commands/espocrm-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/espocrm-build-and-test.md",
+        "ai/prompts/espocrm-case-to-branch.md"
+      ]
+    },
+    "features": [
+      "features/espocrm.feature",
+      "features/espocrm-runtimes.feature"
+    ],
+    "featuresSite": "cmd-espocrm-project.sh ci-espocrm --install --add-users --sample-content --runtime docker"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "config",
+    "features",
+    "scripts",
+    "testing",
+    "README.md"
+  ],
+  "dependencies": {
+    "@webship.co/workspace-tracker": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.11",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
