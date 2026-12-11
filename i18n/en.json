@@ -1,0 +1,15 @@
+[
+  "--install --add-users --sample-content` from a sites folder (dev, test, sandboxes, demos):",
+  ", or an API user with HMAC you made on the site)",
+  ", or the address of an EspoCRM site and its API user)",
+  ".ddev.site, or with `--runtime docker`, `podman` or `kubernetes` at the address the runtime gives it.",
+  "` points the dashboard's EspoCRM at the site for that person: EspoCRM makes the person's API user (HMAC, the person's roles and teams), its key and secret in the plugin's settings, never shown.",
+  "` sets up webship-js with the EspoCRM step pack; `--run` runs the suite.",
+  "`bash cmd-espocrm-project.sh",
+  "`bash cmd-tools-espocrm-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "and `--connect",
+  "EspoCRM",
+  "ESPOCRM",
+  "on DDEV at https://"
+]
