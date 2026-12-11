@@ -1,6 +1,6 @@
 {
   "name": "@webship.co/workspace-espocrm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "EspoCRM for Webship Workspace: the builder (`cmd-espocrm-project.sh`, a site of the open-source CRM on the Workspace's php stack, from EspoCRM's release archive at the release it pins, installed with EspoCRM's own installer), its tool (`cmd-tools-espocrm-cli.sh`), the default teams, roles, users and sample cases, the cases of an EspoCRM site as work items of the Workspace's trackers through EspoCRM's REST API, and its AI agents, skills, commands and prompts.",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
@@ -111,7 +111,7 @@
     "i18n"
   ],
   "dependencies": {
-    "@webship.co/workspace-tracker": "^1.0.2"
+    "@webship.co/workspace-tracker": "^1.0.3"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

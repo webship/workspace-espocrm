@@ -51,7 +51,7 @@ test('the manifest names the platform, and every file it names ships', () => {
   assert.deepStrictEqual(manifest.scripts.machine.map((f: string) => path.basename(f)), ['espocrm-site.php', 'espocrm-install.php', 'site.feature']);
   assert.deepStrictEqual(manifest.features, ['features/espocrm.feature', 'features/espocrm-runtimes.feature']);
   assert.strictEqual(manifest.featuresSite, 'cmd-espocrm-project.sh ci-espocrm --install --add-users --sample-content --runtime docker', 'CI builds a site on Docker Compose for the features');
-  assert.deepStrictEqual(pkg.dependencies, { '@webship.co/workspace-tracker': '^1.0.2' });
+  assert.deepStrictEqual(pkg.dependencies, { '@webship.co/workspace-tracker': '^1.0.3' });
   assert.strictEqual(pkg.license, 'ISC');
   assert.ok(manifest.summary.length <= 160, 'the Settings row shows at most 160 characters');
 });
