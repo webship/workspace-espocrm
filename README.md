@@ -1,5 +1,9 @@
 # @webship.co/workspace-espocrm
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-espocrm) · [GitHub](https://github.com/webship/workspace-espocrm) · [Issues](https://github.com/webship/workspace-espocrm/issues) · [Releases](https://github.com/webship/workspace-espocrm/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/espocrm) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 EspoCRM, the open-source CRM, for the [Webship Workspace](https://github.com/webship/workspace), a container-based
 workspace (DDEV by default). The plugin brings:
 
@@ -29,6 +33,8 @@ bash core/scripts/plugins.sh --activate espocrm --with-needs
 bash core/scripts/plugins.sh --install espocrm --with-needs
 bash core/scripts/plugins.sh --configure espocrm
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require espocrm --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 ## What it needs
 
@@ -231,6 +237,19 @@ The suite leaves the site as it found it.
 ## Sponsor
 
 Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of EspoCRM (the build makes them with its own tools).
+
+| User | Role in EspoCRM | What they can do |
+| --- | --- | --- |
+| `owner` | Administrator (type) | Everything |
+| `developer` | Regular user, custom role Case agent (team Support) | Works Support cases |
+| `sales` | Regular user, custom role Case agent (team Sales) | Works Sales records |
+| `viewer` | Regular user, read-only role | Reads cases |
+
+Roles as EspoCRM documents them: https://docs.espocrm.com/administration/users-management/
 
 ## License
 
